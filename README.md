@@ -2,30 +2,23 @@
 
 > The public sample gallery behind [craft-showcase.ryan-brock.com](https://craft-showcase.ryan-brock.com), and the template to copy when making a gallery for someone new.
 
-## 📚 Table of Contents
+---
 
-- [What's My Purpose?](#-whats-my-purpose)
-- [How to Use](#-how-to-use)
-  - [Folder Layout](#folder-layout)
-  - [Double-Click Import](#double-click-import)
-  - [Adding Images From the Command Line](#adding-images-from-the-command-line)
-  - [About Page](#about-page)
-  - [Watermarks](#watermarks)
-  - [Checking a Suspected Copy](#checking-a-suspected-copy)
-  - [Deploying](#deploying)
-  - [List of Scripts](#list-of-scripts)
-  - [Making a Gallery for Someone New](#making-a-gallery-for-someone-new)
-- [Technologies](#-technologies)
-- [Getting Started (Local Setup)](#-getting-started-local-setup)
-- [How to Contribute](#-how-to-contribute)
+## Table of Contents
+
+- [What's My Purpose?](#whats-my-purpose)
+- [How to Use](#how-to-use)
+- [Technologies](#technologies)
+- [Getting Started (Local Setup)](#getting-started-local-setup)
+- [How to Contribute](#how-to-contribute)
 
 ---
 
-## 🎯 What's My Purpose?
+## What's My Purpose?
 
 This repo does two jobs:
 
-- **The sample site's gallery.** Its "Sample" pictures (watermarked `© Craft Showcase`) are what [craft-showcase.ryan-brock.com](https://craft-showcase.ryan-brock.com) shows, to demonstrate what a Craft Showcase site looks like. This repo is **public**, so the sample site's Cloudflare build clones it with just `GALLERY_REPO` and no `GALLERY_TOKEN`.
+- **The sample site's gallery.** Its "Sample" pictures (watermarked ` Craft Showcase`) are what [craft-showcase.ryan-brock.com](https://craft-showcase.ryan-brock.com) shows, to demonstrate what a Craft Showcase site looks like. This repo is **public**, so the sample site's Cloudflare build clones it with just `GALLERY_REPO` and no `GALLERY_TOKEN`.
 - **The template for new galleries.** Every person with a Craft Showcase site gets their own **private** gallery repo copied from this one (see [Making a Gallery for Someone New](#making-a-gallery-for-someone-new)).
 
 The site code lives in a separate private repo ([craft-showcase](https://github.com/rbrock44/craft-showcase)); its Cloudflare Pages build clones this gallery and serves the pictures itself from `/images/...`, using `site.json` for the site's settings and `project-list.json` for what to show.
@@ -36,7 +29,7 @@ Only processed, watermarked copies are ever published. Untouched originals stay 
 
 ---
 
-## 🛠 How to Use
+## How to Use
 
 ### Folder Layout
 
@@ -207,13 +200,13 @@ Every full copy gets three layers, all sized from the picture's short edge (or h
 
 | Layer | What | Strength |
 |---|---|---|
-| Visible | `© Craft Showcase` in the bottom right corner | white at 60% with a thin dark outline |
-| Tiled | `© Craft Showcase` repeated diagonally across the whole picture | 6% gray, so cropping can't remove it |
+| Visible | ` Craft Showcase` in the bottom right corner | white at 60% with a thin dark outline |
+| Tiled | ` Craft Showcase` repeated diagonally across the whole picture | 6% gray, so cropping can't remove it |
 | Hidden | 3-5 small copies of `Craft Showcase <id>` | 2% gray, effectively invisible |
 
 - `<id>` is `idPrefix` + the first 8 hex characters of the SHA-256 of the original file, so each original has its own id and it can be matched back to the original later
 - The hidden copies sit in the clear bands between rows of the tiled text, at spots picked by a generator seeded with the id, so re-running gives the same result
-- The id is also written into the JPEG comment (`© Craft Showcase CS-1a2b3c4d`), though anyone re-saving the picture will likely lose that
+- The id is also written into the JPEG comment (` Craft Showcase CS-1a2b3c4d`), though anyone re-saving the picture will likely lose that
 
 **Why 1200px and quality 80?** The published copy looks good on a screen but is deliberately not print quality: even the smallest print sold, a 4x6, needs about 1800px, so anyone wanting a print orders one instead of printing the download. Pictures smaller than 1200px are never upscaled.
 
@@ -310,7 +303,7 @@ This repo is the template: start every new gallery from it.
 
 ---
 
-## 🧰 Technologies
+## Technologies
 
 - Node.js (plain `.mjs`, no npm packages)
 - ImageMagick 7
@@ -320,7 +313,7 @@ This repo is the template: start every new gallery from it.
 
 ---
 
-## 🚀 Getting Started (Local Setup)
+## Getting Started (Local Setup)
 
 * Install [Node.js](https://nodejs.org/) (v24)
 * Install [ImageMagick 7](https://imagemagick.org/script/download.php#windows) and make sure `magick` is on PATH
@@ -330,7 +323,7 @@ This repo is the template: start every new gallery from it.
 
 ---
 
-## 🤝 How to Contribute
+## How to Contribute
 
 Found a typo or a small, obvious fix? Open a PR directly.
 Want to change behavior or add something bigger? Open an issue first so we can talk it through before you put in the work.
