@@ -64,6 +64,9 @@ Setup.cmd                  one-time PC setup
   "photoNoun": "piece",
   "directoryUrl": null,
   "featured": "above",
+  "gridDescriptions": true,
+  "background": "pastel",
+  "palette": "pastel",
   "watermarkText": "Craft Showcase",
   "idPrefix": "CS",
   "repo": "rbrock44/craft-showcase-images"
@@ -72,6 +75,14 @@ Setup.cmd                  one-time PC setup
 
 - `title`, `url`, `description`, `projectNoun`, `photoNoun`, `directoryUrl` - used by the site
 - `featured` - the home page's Featured group: `"above"` or `"below"` Favorites, or `"off"` to hide it (missing means `"above"`). It only shows when something is featured
+- `gridDescriptions` - `true` shows each picture's description under it in the grid, with a `Captions` switch for the visitor to hide them (missing means off)
+- `background` - the flowers behind the page (missing means none): `"pastel"`, `"daisies"`, `"blossom"`, `"tulips"`, `"lavender"`, `"forget-me-nots"`, `"sunflowers"`, `"roses"`, `"poppies"`, `"outline"`, or `"none"`. To change its look, give an object instead, with any of:
+  - `pattern` - one of the names above
+  - `colors` - 1 to 6 colors for the flowers, like `["#f4b6c6", "#c9b6e6"]`
+  - `leaves` - one color for the leaves and stems, like `"#9fc3a0"`
+  - `size` - `"small"`, `"medium"` (the default) or `"large"`
+  - `strength` - `"soft"`, `"medium"` (the default) or `"bold"`
+- `palette` - the site's own colors: `"terracotta"` (cream and terracotta, also when missing) or `"pastel"` (rose, lilac and plum). Both have a light and a dark theme
 - `watermarkText` - the text stamped on every picture
 - `idPrefix` - start of each picture's hidden id (`CS-1a2b3c4d`)
 - `repo` - this repo; `setup.ps1` names the deploy key, ssh alias and clone folder after it

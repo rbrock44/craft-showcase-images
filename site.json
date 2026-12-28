@@ -6,6 +6,9 @@
   "photoNoun": "piece",
   "directoryUrl": null,
   "featured": "above",
+  "gridDescriptions": true,
+  "background": "pastel",
+  "palette": "pastel",
   "social": {
     "facebook": "https://www.facebook.com/example",
     "instagram": "https://www.instagram.com/example",
